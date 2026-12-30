@@ -13,6 +13,8 @@ self.addEventListener('install', e => e.waitUntil(Promise.all(Object.keys(FILES)
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('yeshi-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('message', e => { if (e.data === 'go') self.skipWaiting(); });
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(caches.open(CACHE).then(c => c.match(e.request.mode === 'navigate' ? './' : e.request, { ignoreSearch: true })).then(r => r || fetch(e.request)));
+  const u = new URL(e.request.url), f = u.pathname.slice(new URL(registration.scope).pathname.length).replace(/^(index\.html)?$/, './');
+  if (e.request.method !== 'GET' || u.origin !== location.origin || !FILES[f]) return;
+  // 手機裡沒有這個檔（同一個網站的別的遊戲可能會清掉它），就重新存一份
+  e.respondWith(caches.open(CACHE).then(async c => await c.match(f) || await keep(f).then(() => c.match(f)).catch(() => {}) || fetch(e.request)));
 });
