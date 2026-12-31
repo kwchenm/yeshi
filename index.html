@@ -61,7 +61,7 @@ img{display:block;-webkit-user-drag:none}[hidden]{display:none!important}
 .btn[disabled]{filter:grayscale(.9) brightness(.62);cursor:default;transform:none}
 .btn.x{position:absolute;right:.55rem;top:.5rem;z-index:10;min-height:44px;width:44px;padding:0;font-size:1.2rem}
 .ic{display:inline-block;width:1.45em;height:1.45em;background:url(a/ui.webp) calc(var(--x)*100%/7) calc(var(--y)*100%/8)/800% 900%;flex:none;vertical-align:-.36em}
-.it{display:inline-block;width:2.2em;height:2.2em;background:url(a/items.webp) calc(var(--x)*100%/7) calc(var(--y)*100%/3)/800% 400%;flex:none}
+.it{display:inline-block;width:2.2em;height:2.2em;background:url(a/items.webp) calc(var(--x)*100%/7) calc(var(--y)*100%/4)/800% 500%;flex:none}
 .face{position:relative;flex:none;width:5rem;aspect-ratio:4/5;padding:.2rem;background:#0b0704}
 .face>img{width:100%;height:100%;object-fit:cover}
 .face::after{content:"";position:absolute;inset:0;border:.95rem solid transparent;border-image:url(a/frame.png) 76 stretch;pointer-events:none}
@@ -278,8 +278,8 @@ const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* pictures: ui.webp holds 8 icons a row, items.webp the food */
 const UI={gold:[0,0],sun:[1,0],cloud:[2,0],rain:[3,0],flag:[1,1],swords:[2,1],star:[6,1],fire:[2,2],water:[3,2],heal:[5,2],up:[6,2],crown:[1,3],book:[0,4],rice:[4,4],wine:[5,4],scroll:[7,4],medal:[4,5],info:[7,5],gem:[2,6],chest:[3,6],bag:[4,6],gear:[6,6],map:[7,6],who:[0,7],log:[3,7],fast:[4,7],skip:[5,7],shop:[6,7],home:[7,7],time:[0,8],sound:[1,8],gate:[2,8]};
-const ITEMS=["lurou","oa","chicken","balls","boba","envelope","trophy","lantern","cat","kumquat","lights","stove","egg","radish","cilantro","mustard","chick1","squid1","bean1","fish1","oyster","rawegg","greens","batter","basil","ball1","pball1","skimmer","ladle","spatula","bag","bowl"];
-const BIG={"lurou":[3,24,294,251],"oa":[303,41,294,217],"chicken":[624,3,252,294],"balls":[914,3,271,294],"boba":[1258,3,184,294],"bowl":[1503,27,294,246],"rice":[1803,30,294,240],"sauce":[2103,39,294,221],"egg":[3,306,294,287],"radish":[303,337,294,225],"cilantro":[603,306,294,287],"mustard":[903,339,294,222],"basil":[1203,323,294,254],"chick0":[1503,329,294,241],"chick1":[1803,325,294,250],"squid0":[2103,323,294,254],"squid1":[3,626,294,248],"bean0":[303,615,294,269],"bean1":[603,622,294,256],"fish0":[903,640,294,220],"fish1":[1203,641,294,217],"oyster":[1509,603,281,294],"rawegg":[1803,615,294,270],"greens":[2103,604,294,291],"batter":[3,903,294,293],"om1":[303,903,294,294],"om2":[603,903,294,294],"om3":[903,903,294,293],"plate":[1203,903,294,294],"ball0":[1539,941,222,218],"ball1":[1803,903,294,293],"pball0":[2138,940,223,220],"pball1":[3,1204,294,291],"skimmer":[373,1203,153,294],"ladle":[693,1203,113,294],"spatula":[994,1203,111,294],"bag":[1230,1203,240,294],"cat":[1536,1203,227,294],"kumquat":[1829,1203,241,294],"lantern":[2153,1203,193,294]};
+const ITEMS=["lurou","oa","chicken","balls","boba","envelope","trophy","lantern","cat","kumquat","lights","stove","egg","radish","cilantro","mustard","chick1","squid1","bean1","fish1","oyster","rawegg","greens","batter","basil","ball1","pball1","skimmer","ladle","spatula","bag","bowl","noodle","intestine"];
+const BIG={"lurou":[3,24,294,251],"oa":[303,41,294,217],"chicken":[624,3,252,294],"balls":[914,3,271,294],"boba":[1258,3,184,294],"bowl":[1503,27,294,246],"rice":[1803,30,294,240],"sauce":[2103,39,294,221],"egg":[3,306,294,287],"radish":[303,337,294,225],"cilantro":[603,306,294,287],"mustard":[903,339,294,222],"basil":[1203,323,294,254],"chick0":[1503,329,294,241],"chick1":[1803,325,294,250],"squid0":[2103,323,294,254],"squid1":[3,626,294,248],"bean0":[303,615,294,269],"bean1":[603,622,294,256],"fish0":[903,640,294,220],"fish1":[1203,641,294,217],"oyster":[1509,603,281,294],"rawegg":[1803,615,294,270],"greens":[2103,604,294,291],"batter":[3,903,294,293],"om1":[303,903,294,294],"om2":[603,903,294,294],"om3":[903,903,294,293],"plate":[1203,903,294,294],"ball0":[1539,941,222,218],"ball1":[1803,903,294,293],"pball0":[2138,940,223,220],"pball1":[3,1204,294,291],"skimmer":[373,1203,153,294],"ladle":[693,1203,113,294],"spatula":[994,1203,111,294],"bag":[1230,1203,240,294],"cat":[1536,1203,227,294],"kumquat":[1829,1203,241,294],"lantern":[2153,1203,193,294],"noodle":[3,1526,294,248],"mee":[303,1526,294,248],"intestine":[603,1540,294,220],"ring":[903,1516,294,267]};
 const ic=n=>`<i class="ic" style="--x:${UI[n][0]};--y:${UI[n][1]}"></i>`;
 const it=(n,c='')=>{const i=ITEMS.indexOf(n);return `<i class="it ${c}" style="--x:${i%8};--y:${i>>3}"></i>`};
 const face=w=>`<div class="face"><img src="a/p_${w}.webp" alt="${WHO[w].n}"></div>`;
@@ -466,13 +466,14 @@ const DISH={
  boba:{n:'珍珠奶茶',p:55,food:'milk',roll:()=>({sugar:ri(0,3),ice:ri(0,2)}),desc:o=>[SUGAR[o.sugar],ICE[o.ice]],price:()=>55},
  chicken:{n:'鹽酥雞',p:75,food:'bird',roll:l=>({kinds:['chick',...shuf(['squid','bean','fish']).slice(0,ri(1,l>4?3:2))],hot:ri(0,2)}),desc:o=>[...o.kinds.map(k=>FRY[k]),HOT[o.hot]],price:o=>45+o.kinds.length*15},
  oa:{n:'蚵仔煎',p:85,food:'oyster',roll:()=>({egg:ri(1,2),green:Math.random()<.7}),desc:o=>[o.egg>1?'加蛋':'一顆蛋',o.green?'要青菜':'不要青菜'],price:o=>75+o.egg*10},
- balls:{n:'地瓜球',p:60,food:'yam',roll:()=>({mix:ri(0,2)}),desc:o=>[MIX[o.mix]],price:o=>55+(o.mix?10:0)}
+ balls:{n:'地瓜球',p:60,food:'yam',roll:()=>({mix:ri(0,2)}),desc:o=>[MIX[o.mix]],price:o=>55+(o.mix?10:0)},
+ noodle:{n:'大腸麵線',p:60,food:'intestine',roll:()=>({size:ri(0,1)}),desc:o=>[o.size?'大碗':'小碗'],price:o=>55+(o.size?15:0)}
 };
 const priceOf=(d,o)=>DISH[d].price(o)+(S.food[DISH[d].food]||0)*FOODS[DISH[d].food].add;
 
 /* ---------- shops ---------- */
 const TOOLS={cooker:{n:'大電鍋',i:'rice',d:'lurou',t:'滷肉飯：盛飯更容易'},shaker:{n:'大雪克杯',i:'boba',d:'boba',t:'珍奶：搖得更快'},stove:{n:'快速爐',i:'stove',d:'chicken',t:'鹽酥雞：起鍋更容易'},griddle:{n:'厚鐵板',i:'oa',d:'oa',t:'蚵仔煎：翻面更容易'},skimmer:{n:'大漏勺',i:'skimmer',d:'balls',t:'地瓜球：壓得更準'}};
-const FOODS={pork:{n:'黑豬肉',i:'lurou',d:'lurou',add:8},milk:{n:'鮮奶',i:'boba',d:'boba',add:9},bird:{n:'放山雞',i:'chick1',d:'chicken',add:12},oyster:{n:'現剝鮮蚵',i:'oyster',d:'oa',add:14},yam:{n:'金地瓜',i:'ball1',d:'balls',add:10}};
+const FOODS={pork:{n:'黑豬肉',i:'lurou',d:'lurou',add:8},milk:{n:'鮮奶',i:'boba',d:'boba',add:9},bird:{n:'放山雞',i:'chick1',d:'chicken',add:12},oyster:{n:'現剝鮮蚵',i:'oyster',d:'oa',add:14},yam:{n:'金地瓜',i:'ball1',d:'balls',add:10},intestine:{n:'大腸',i:'intestine',d:'noodle',add:11}};
 const COST=[120,300,600], FCOST=[100,260,560];
 const DECO={kumquat:{n:'金桔樹',c:220,t:'客人多等 20% 的時間'},lights:{n:'燈串',c:260,t:'名聲多 25%'},cat:{n:'招財貓',c:320,t:'小費多 15%'},lantern:{n:'大紅燈籠',c:480,t:'每晚多一位客人'}};
 const LUCK={tip:{n:'上上籤',t:'今晚小費變成一倍半！',w:2},calm:{n:'上籤',t:'今晚客人多等 30% 的時間。',w:4},first:{n:'中籤',t:'今晚第一位客人付兩倍的錢。',w:4},rep:{n:'平籤',t:'平平安安就是福。今晚名聲多一半。',w:3}};
@@ -485,7 +486,7 @@ const NIGHTS=[null,
  {n:'油鍋開戰',k:1.15,max:2,two:.15,c:['kai','wang','emma','fu','chief','yun'],more:'chicken'},
  {n:'直播主駕到',k:1.25,max:2,two:.25,c:['fen','bao','wang','kai','yun','tian'],boss:'tian'},
  {n:'阿嬤的壓箱寶',k:1.3,max:3,two:.25,c:['chief','fu','emma','tian','wang','fen'],more:'oa'},
- {n:'下雨的晚上',k:1.6,max:2,two:.4,c:['fen','fu','wang','emma','kai'],rain:1},
+ {n:'下雨的晚上',k:1.6,max:2,two:.4,c:['fen','fu','wang','emma','kai'],rain:1,more:'noodle'},
  {n:'圓滾滾大排長龍',k:1.5,max:3,two:.3,c:['bao','yun','emma','kai','tian','chief','fen'],more:'balls'},
  {n:'對決！鐵板豪',k:1.6,max:3,two:.4,c:['wang','fu','bao','emma','tian','yun','kai'],rival:'hao'},
  {n:'停電的夜市',k:1.62,max:3,two:.35,c:['yun','chief','fen','hao','kai','bao','tian'],dark:1},
@@ -660,7 +661,7 @@ function Counter(){
 async function Result(P,r){
  const d=P.d, av=r.qs.length?Math.round(r.qs.reduce((a,b)=>a+b,0)/r.qs.length):0, boss=d.boss!=='tian'||(r.boss||0)>=65, ok=r.earn>=P.goal&&boss, l0=level();
  S.money+=r.earn; S.stat.earn=(S.stat.earn||0)+r.earn; S.rep+=Math.round(r.rep); const l1=level(), bonus=(l1-l0)*100; S.money+=bonus; let learnt=null;
- if(ok){ const u={1:'boba',2:'chicken',4:'oa',6:'balls'}[d.i]; if(u&&!S.dish.includes(u)){S.dish.push(u);learnt=u} S.night++; if(d.i===10)S.done=1 } else Retry++; Plan=null; save();
+ if(ok){ const u={1:'boba',2:'chicken',4:'oa',5:'noodle',6:'balls'}[d.i]; if(u&&!S.dish.includes(u)){S.dish.push(u);learnt=u} S.night++; if(d.i===10)S.done=1 } else Retry++; Plan=null; save();
  const seal=!ok?['再','來']:av>=88&&r.earn>=P.goal*1.15?['特','優']:av>=77?['甲','上']:av>=62?['甲']:['乙'];
  const n=el('div','scr'); n.style.background='url(a/counter.webp) 50% 60%/cover'; n.innerHTML='<div style="position:absolute;inset:0;background:rgba(5,6,12,.62)"></div>'; Scene.set('result',n); await Au.sting(ok?'win':'lose');
  await win(`打烊<i class="dia">◆</i>${d.n}`,(bd,close,_,box)=>{ const s=el('div','seal',seal.join('<br>')); box.append(s); setTimeout(()=>snd('stamp'),620);
@@ -675,8 +676,8 @@ async function Result(P,r){
 /* ---------- cooking: every table is a painted square of 1000 x 1000 ---------- */
 const IMG={};
 const img=n=>IMG[n]||(IMG[n]=Object.assign(new Image(),{src:`a/${n}.webp`}));
-const TABLE={lurou:'s1',boba:'s2',chicken:'s3',oa:'s4',balls:'s5'};
-const STEPS={lurou:['盛飯','淋肉燥','放配料'],boba:['煮珍珠','甜度冰塊','倒茶','搖一搖'],chicken:['選料','油炸','撒胡椒'],oa:['鋪料','翻面','淋醬'],balls:['下鍋','壓一壓','起鍋']};
+const TABLE={lurou:'s1',boba:'s2',chicken:'s3',oa:'s4',balls:'s5',noodle:'s6'};
+const STEPS={lurou:['盛飯','淋肉燥','放配料'],boba:['煮珍珠','甜度冰塊','倒茶','搖一搖'],chicken:['選料','油炸','撒胡椒'],oa:['鋪料','翻面','淋醬'],balls:['下鍋','壓一壓','起鍋'],noodle:['下麵線','放大腸','淋湯汁']};
 const SH={}; const burnt=n=>{ if(SH[n])return SH[n]; const b=BIG[n], c=document.createElement('canvas'); c.width=b[2];c.height=b[3]; const g=c.getContext('2d'); g.drawImage(img('cook'),...b,0,0,b[2],b[3]); g.globalCompositeOperation='source-atop'; g.fillStyle='rgba(26,9,2,.78)'; g.fillRect(0,0,b[2],b[3]); return SH[n]=c };
 const meat=()=>{ if(SH.meat)return SH.meat; const b=BIG.sauce, c=document.createElement('canvas'); c.width=c.height=160; const g=c.getContext('2d'); g.drawImage(img('cook'),b[0]+72,b[1]+34,150,150,0,0,160,160); g.globalCompositeOperation='destination-in'; const q=g.createRadialGradient(80,80,40,80,80,79); q.addColorStop(0,'#000'); q.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=q; g.fillRect(0,0,160,160); return SH.meat=c };
 const sun=(n,rx,ry,cx=500,cy=505)=>[...Array(n)].map((_,i)=>{const r=Math.sqrt((i+.5)/n),a=i*2.39996+.6;return [cx+Math.cos(a)*r*rx,cy+Math.sin(a)*r*ry]});
@@ -814,6 +815,26 @@ balls(K,o,g,up){
  {init(){ K.look(500,505,1.14); this.b=[...Array(n)].map((_,i)=>1.5+i*iv); K.tip('圈圈縮到<b class="acc">剛剛好</b>，就壓下去！共 6 次。'); K.acts([{h:'壓！',c:'pri big',main:1,f:()=>this.hit()}]) }, hit(){ const i=hits.length; press=1; snd('press'); if(i>=n)return; const d=Math.abs(K.t-this.b[i]); if(K.t<this.b[i]-.42)return; this.judge(d<win?100-d/win*8:d<win*2.3?78-(d-win)*60:35) }, judge(q){ hits.push(q); sz=Math.min(1,.6+hits.reduce((a,b)=>a+b,0)/100/n*.42); fried=hits.length/n*.72; const r=$('.cvbox canvas').getBoundingClientRect(), s=q>90?['準！','#ffe27a']:q>55?['好','#8ef0a0']:['慢了','#ff9a8a']; if(q<=55&&K.t<this.b[hits.length-1])s[0]='太快'; pop(r.left+r.width/2,r.top+r.height*.24,s[0],s[1],1); if(q>90)for(let j=0;j<12;j++)K.part({x:500+rnd(-170,170),y:480+rnd(-80,80),vx:rnd(-90,90),vy:rnd(-240,-90),g:600,l:.5,k:1,r:rnd(3,6),c:'#ffe27a'}); if(hits.length>=n)setTimeout(()=>K.score(hits.reduce((a,b)=>a+b,0)/n,hits.every(h=>h>90)?'全部壓準！':''),380) },
   down(){this.hit()}, tick(dt){ press=Math.max(0,press-dt*5.5); boil(dt,1.4); const i=hits.length; if(i<n){ if(K.t>this.b[i]-.02&&!this.tk?.[i]){ (this.tk=this.tk||{})[i]=1; snd('tick') } if(K.t>this.b[i]+win*2.3)this.judge(20) } }, draw(){ const i=hits.length; const q=i<n?clamp((this.b[i]-K.t)/iv,-.3,1.4):1.4, near=Math.abs(this.b?.[i]-K.t)<win; g.lineWidth=9; g.strokeStyle='rgba(255,250,224,.9)'; g.beginPath(); g.ellipse(500,505,212,164,0,0,7); g.stroke(); if(i<n&&q<1.3){ const e=1+Math.max(-.12,q)*.72; g.lineWidth=near?17:11; g.strokeStyle=near?'#ffe27a':'rgba(255,146,46,.95)'; g.beginPath(); g.ellipse(500,505,212*e,164*e,0,0,7); g.stroke() } K.spr('skimmer',500,505-(1-press)*230-20,300,{top:.17,a:press>.05?.92:.0}) }, hud(){ K.plate(300,30,400,84,20); for(let i=0;i<n;i++){ const q=hits[i]; g.fillStyle=q===undefined?'#0a0b0e':q>90?'#ffd34d':q>55?'#7fdc83':'#f06a55'; g.strokeStyle='#a57f43'; g.lineWidth=4; g.beginPath(); g.arc(345+i*62,72,20,0,7); g.fill(); g.stroke() } }},
  {init(){ K.look(500,500,1.06); v=0; K.tip('指針到<b class="acc">金色</b>，馬上起鍋！'); K.acts([{h:'起鍋！',c:'pri big',main:1,f:()=>this.go()}]) }, go(){ Au.loop('fry',{vol:0}); lifted=true; B.forEach(b=>K.part({s:(b.c?'p':'')+'ball1',x:b.x,y:b.y,vx:(500-b.x)*1.1,vy:-640,g:900,l:.7,k:1,r:64*sz})); K.score(inZone(v,z,2.2),v<z[0]||v>z[1]?'沒有停在金色':'金黃剛剛好！') }, down(){this.go()}, tick(dt){ fried=Math.min(1,fried+dt*.3); v+=dir*dt*(74-up('skimmer')*4); if(v>100){v=100;dir=-1} if(v<0){v=0;dir=1} boil(dt,1.2) }, hud(){ K.hbar(v,[z]) }}]
+},
+/* 大腸麵線: drop the noodles in time, put five slices of intestine in, pour the soup */
+noodle(K,o,g,up){
+ const zn=[40,58], zs=[62,78], spots=[[432,488],[516,462],[584,500],[462,532],[546,534]];
+ const PCS=[[655,235],[815,255],[730,345],[860,630],[140,630]].map((p,i)=>({x:p[0],y:p[1],tx:spots[i][0],ty:spots[i][1],f:0,on:0,in:0}));
+ let noodle=0, v=0, dir=1, sv=0, sauced=0, pouring=false, done3=false, wrong=0;
+ /* the plain bowl appears on the mat, five slices go in, then the soup turns it into the finished dish */
+ K.base=()=>{ if(noodle<=0)return; g.fillStyle='rgba(30,14,0,.3)'; g.beginPath(); g.ellipse(506,668,132,34,0,0,7); g.fill(); K.spr('mee',500,545,380); for(const p of PCS)if(p.in)K.spr('ring',p.tx,p.ty,96,{a:1-sauced}); if(sauced>0)K.spr('noodle',500,545,380,{a:sauced}); K.steam(500,450,.06) };
+ const endPour=()=>{ if(!pouring||done3)return; pouring=false; if(sv<4)return; done3=true; snd('plop'); K.score(inZone(sv,zs,2.4),sv<zs[0]?'淋太少了':sv>zs[1]?'淋太多了':'') };
+ return [
+ {init(){ K.look(500,520,1.1); K.tip(`等指針到<b class="acc">金色</b>，按「下麵」。煮太久，麵線會爛掉！`); this.A() }, A(){ K.acts([{h:'下麵！',c:'pri big',main:1,f:()=>this.go()}]) },
+  go(){ if(this.done||K.lock)return; this.done=1; noodle=1; snd('splash'); K.score(inZone(v,zn,2.4),v<zn[0]?'還沒熟':v>zn[1]?'煮爛了':'') },
+  down(){this.go()}, tick(dt){ if(this.done)return; v+=dir*dt*66; if(v>100){v=100;dir=-1} if(v<0){v=0;dir=1} }, hud(){ K.hbar(v,[zn],[[(zn[0]+zn[1])/2,'煮好','#ffe27a']]) }},
+ {init(){ K.look(500,500,1); K.acts([]); K.tip('把<b class="acc">大腸</b>一片一片點進碗裡，共 5 片。') },
+  down(x,y){ if(K.lock)return; let b=null,bd=96; for(const p of PCS){ if(p.on)continue; const d=Math.hypot(x-p.x,y-p.y); if(d<bd){bd=d;b=p} } if(!b){ wrong++; snd('no'); return } b.on=1; snd('plop') },
+  tick(dt){ for(const p of PCS)if(p.on&&p.f<1){ p.f=Math.min(1,p.f+dt*2.6); if(p.f>=1){ p.in=1; snd('splash') } } if(PCS.every(p=>p.in))K.score(100-wrong*22,wrong?`點錯 ${wrong} 次`:'') },
+  draw(){ for(const p of PCS){ if(p.in)continue; if(p.on){ const f=p.f; K.spr('ring',lerp(p.x,p.tx,f),lerp(p.y,p.ty,f)-Math.sin(f*3.14)*170,lerp(128,96,f)) } else { K.spr('ring',p.x,p.y,128); if(!wrong&&PCS.every(q=>!q.on)&&p===PCS[0])K.mark(p.x,p.y,80) } } }},
+ {init(){ K.look(500,540,1.12); K.tip('按住淋汁，醬到<b class="acc">金色</b>就放開。'); K.acts([{h:'按住淋汁',c:'pri big',main:1,hold:[()=>{ if(!done3)pouring=true },()=>endPour()]}]) },
+  tick(dt){ if(!pouring||done3)return; sv=Math.min(100,sv+dt*52); sauced=sv/100; if(sv>=100)endPour(); if(Math.random()<dt*50)K.part({x:500+rnd(-5,5),y:262,vx:0,vy:600,g:0,l:.55,k:1,r:6,c:'#8a3a12'}) },
+  draw(){ if(pouring)K.spr('ladle',560,230,200,{r:-.5}) }, hud(){ K.hbar(sv,[zs],[[(zs[0]+zs[1])/2,'淋汁','#ffe27a']]) }}];
 }
 };
 
